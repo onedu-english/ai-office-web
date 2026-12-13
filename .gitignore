@@ -1,0 +1,10 @@
+# 비밀값 (config.js 에 절대 넣지 않음)
+.env
+.env.*
+secrets.json
+
+# OS / 에디터
+.DS_Store
+Thumbs.db
+.idea/
+.vscode/

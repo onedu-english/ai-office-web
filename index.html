@@ -1,0 +1,125 @@
+<!DOCTYPE html>
+<html lang="ko">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <meta name="referrer" content="no-referrer" />
+    <meta name="robots" content="noindex, nofollow" />
+    <meta name="color-scheme" content="light" />
+    <title>AI 비서실 · 피클 × 뮤즈</title>
+    <link rel="stylesheet" href="style.css" />
+  </head>
+  <body>
+    <div class="app-shell">
+      <div id="boot" class="boot">불러오는 중…</div>
+
+      <!-- 로그인 게이트 -->
+      <section id="login-view" class="login-view hidden" aria-labelledby="login-title">
+        <div class="login-card">
+          <div class="brand" aria-hidden="true">🤖</div>
+          <h1 id="login-title">AI 비서실</h1>
+          <p class="login-sub">피클 AI × 메타 뮤즈<br />허용된 구글 계정만 들어올 수 있어요</p>
+          <div id="gsi-host" class="gsi-host"></div>
+          <p id="login-note" class="note" role="status"></p>
+        </div>
+      </section>
+
+      <!-- 본 화면 -->
+      <main id="app-view" class="app-view hidden">
+        <header class="topbar">
+          <div class="topbar-title">🤖 AI 비서실</div>
+          <div class="topbar-right">
+            <span id="who" class="who"></span>
+            <button id="logout-btn" class="ghost-btn" type="button">나가기</button>
+          </div>
+        </header>
+
+        <nav class="tabs" role="tablist" aria-label="화면 선택">
+          <button
+            id="tab-command"
+            class="tab on"
+            type="button"
+            role="tab"
+            aria-selected="true"
+            aria-controls="panel-command"
+          >
+            📋 비서실 지시
+          </button>
+          <button
+            id="tab-room"
+            class="tab"
+            type="button"
+            role="tab"
+            aria-selected="false"
+            aria-controls="panel-room"
+          >
+            💬 에이전트 채팅방
+          </button>
+        </nav>
+
+        <!-- 탭 1: 비서실 지시 -->
+        <section id="panel-command" class="panel" role="tabpanel" aria-labelledby="tab-command">
+          <div id="command-thread" class="thread" aria-live="polite"></div>
+          <div class="statusline">
+            <span id="command-status" class="status">대기 중인 지시가 없어요</span>
+          </div>
+          <div class="composer">
+            <div class="composer-tools">
+              <div class="seg" role="group" aria-label="전송 방식">
+                <button id="mode-single" class="seg-btn on" type="button" data-mode="single" aria-pressed="true">
+                  💬 1회 질문
+                </button>
+                <button id="mode-meeting" class="seg-btn" type="button" data-mode="meeting" aria-pressed="false">
+                  🤝 자동 회의
+                </button>
+              </div>
+              <div id="turn-pills" class="pills hidden" role="group" aria-label="회의 턴 수">
+                <button class="pill on" type="button" data-turns="4" aria-pressed="true">4턴</button>
+                <button class="pill" type="button" data-turns="6" aria-pressed="false">6턴</button>
+                <button class="pill" type="button" data-turns="8" aria-pressed="false">8턴</button>
+              </div>
+            </div>
+
+            <div class="target-row">
+              <div id="target-seg" class="seg" role="group" aria-label="대상 선택">
+                <button id="target-muse" class="seg-btn on" type="button" data-target="muse" aria-pressed="true">
+                  🎼 뮤즈
+                </button>
+                <button id="target-pickle" class="seg-btn" type="button" data-target="pickle" aria-pressed="false">
+                  🥒 피클
+                </button>
+              </div>
+              <span id="composer-hint" class="hint"></span>
+            </div>
+
+            <div class="input-row">
+              <textarea
+                id="message-input"
+                rows="1"
+                maxlength="4000"
+                placeholder="뮤즈에게 기획·아이디어를 물어보세요"
+                aria-label="보낼 메시지"
+              ></textarea>
+              <button id="send-btn" class="send-btn" type="button">보내기</button>
+            </div>
+          </div>
+        </section>
+
+        <!-- 탭 2: 에이전트 채팅방 -->
+        <section id="panel-room" class="panel hidden" role="tabpanel" aria-labelledby="tab-room">
+          <div class="room-toolbar">
+            <span id="room-status" class="status">28초마다 새로 고쳐요</span>
+            <button id="compact-btn" class="ghost-btn" type="button" aria-pressed="false">🧹 정리</button>
+          </div>
+          <div id="room-thread" class="thread" aria-live="polite"></div>
+        </section>
+      </main>
+
+      <div id="toast" class="toast hidden" role="status"></div>
+    </div>
+
+    <script src="config.js" defer></script>
+    <script src="https://accounts.google.com/gsi/client" async defer></script>
+    <script src="app.js" defer></script>
+  </body>
+</html>
